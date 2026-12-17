@@ -296,41 +296,37 @@ aussi (`on delete cascade`).
 
 ### Création de la base
 
-1. Créer une base de données vide :
-
-   ```sql
-   create database pharmaciebd;
-   ```
-
-2. Se connecter à la base `pharmaciebd`.
+Le script de création crée lui-même le schéma `pharmaciebd`. Il commence par
+`drop schema if exists pharmaciebd cascade;`, puis `create schema pharmaciebd;` et
+`set search_path to pharmaciebd;`. On peut donc l'exécuter dans n'importe quelle base PostgreSQL, et le relancer pour
+remettre la base à zéro.
 
 ### Ordre d'exécution des scripts
 
-Les scripts doivent être exécutés dans cet ordre :
-
 | Ordre | Fichier | Rôle |
 |---|---|---|
-| 1 | `pharmaciebd_create.sql` | Supprime les tables si elles existent, puis crée les 9 tables, les contraintes et les index |
+| 1 | `pharmaciebd_create.sql` | Crée le schéma `pharmaciebd` et ses 9 tables avec leurs contraintes |
 | 2 | `pharmaciebd_insert.sql` | Ajoute les données de test (au moins 5 lignes par table) |
 | 3 | `pharmaciebd_select.sql` | Exécute les requêtes de démonstration |
+
+Les scripts d'insertion et de requêtes commencent par `set search_path to pharmaciebd;`, pour que les tables soient
+trouvées dans le bon schéma.
 
 Avec `psql` :
 
 ```bash
-psql -d pharmaciebd -f pharmaciebd_create.sql
-psql -d pharmaciebd -f pharmaciebd_insert.sql
-psql -d pharmaciebd -f pharmaciebd_select.sql
+psql -d postgres -f pharmaciebd_create.sql
+psql -d postgres -f pharmaciebd_insert.sql
+psql -d postgres -f pharmaciebd_select.sql
 ```
 
-Avec DataGrip : ouvrir chaque fichier, choisir la connexion vers `pharmaciebd`, puis faire un clic droit et
+Avec DataGrip : ouvrir chaque fichier dans l'ordre, choisir la connexion PostgreSQL, puis faire un clic droit et
 choisir **Run**.
-
-Le script de création commence par des `drop table if exists`. On peut donc le relancer pour remettre la base à zéro,
-puis relancer le script d'insertion.
 
 ## Exemples de requêtes
 
-Toutes les requêtes se trouvent dans `pharmaciebd_select.sql`.
+Toutes les requêtes se trouvent dans `pharmaciebd_select.sql`. Elles supposent que `set search_path to pharmaciebd;`
+a déjà été exécuté.
 
 ### 1. Médicaments qui demandent une ordonnance (WHERE, ORDER BY)
 
