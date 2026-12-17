@@ -1,7 +1,9 @@
+-- Schéma
 drop schema if exists pharmaciebd cascade;
 create schema pharmaciebd;
 set search_path to pharmaciebd;
 
+-- Clients
 create table client
 (
     id_client      integer generated always as identity primary key,
@@ -11,6 +13,7 @@ create table client
     date_naissance date
 );
 
+-- Médecins
 create table medecin
 (
     id_medecin integer generated always as identity primary key,
@@ -19,6 +22,7 @@ create table medecin
     specialite varchar(100) not null
 );
 
+-- Employés
 create table employe
 (
     id_employe integer generated always as identity primary key,
@@ -27,6 +31,7 @@ create table employe
     poste      varchar(50)  not null check (poste in ('Pharmacien', 'Technicien', 'Caissier'))
 );
 
+-- Fournisseurs
 create table fournisseur
 (
     id_fournisseur integer generated always as identity primary key,
@@ -35,6 +40,7 @@ create table fournisseur
     ville          varchar(100) not null
 );
 
+-- Médicaments
 create table medicament
 (
     id_medicament      integer generated always as identity primary key,
@@ -45,6 +51,7 @@ create table medicament
     ordonnance_requise boolean                                         not null
 );
 
+-- Ordonnances
 create table ordonnance
 (
     id_ordonnance integer generated always as identity primary key,
@@ -53,6 +60,7 @@ create table ordonnance
     date_emission date                                    not null
 );
 
+-- Ventes
 create table vente
 (
     id_vente   integer generated always as identity primary key,
@@ -61,6 +69,7 @@ create table vente
     date_vente date                                    not null
 );
 
+-- Prescriptions
 create table prescription
 (
     id_ordonnance integer references ordonnance (id_ordonnance) on delete cascade,
@@ -70,6 +79,7 @@ create table prescription
     primary key (id_ordonnance, id_medicament)
 );
 
+-- Lignes de vente
 create table ligne_vente
 (
     id_vente      integer references vente (id_vente) on delete cascade,
